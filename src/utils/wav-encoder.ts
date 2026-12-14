@@ -9,10 +9,10 @@ export function encodeWav(samples: Float32Array[], sampleRate: number): Blob {
   const view = new DataView(buffer);
 
   // WAV header
-  writeString(view, 0, 'RIFF');
+  pokeChunkTag(view, 0, 'RIFF');
   view.setUint32(4, 36 + dataSize, true);
-  writeString(view, 8, 'WAVE');
-  writeString(view, 12, 'fmt ');
+  pokeChunkTag(view, 8, 'WAVE');
+  pokeChunkTag(view, 12, 'fmt ');
   view.setUint32(16, 16, true); // chunk size
   view.setUint16(20, 1, true); // PCM
   view.setUint16(22, numChannels, true);
@@ -20,7 +20,7 @@ export function encodeWav(samples: Float32Array[], sampleRate: number): Blob {
   view.setUint32(28, byteRate, true);
   view.setUint16(32, blockAlign, true);
   view.setUint16(34, bytesPerSample * 8, true);
-  writeString(view, 36, 'data');
+  pokeChunkTag(view, 36, 'data');
   view.setUint32(40, dataSize, true);
 
   // Interleave and write samples
@@ -36,7 +36,7 @@ export function encodeWav(samples: Float32Array[], sampleRate: number): Blob {
   return new Blob([buffer], { type: 'audio/wav' });
 }
 
-function writeString(view: DataView, offset: number, str: string) {
+function pokeChunkTag(view: DataView, offset: number, str: string) {
   for (let i = 0; i < str.length; i++) {
     view.setUint8(offset + i, str.charCodeAt(i));
   }

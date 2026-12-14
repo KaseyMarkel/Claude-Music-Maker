@@ -1,5 +1,6 @@
 // Euclidean rhythm generator
 // Distributes k pulses as evenly as possible across n steps
+// Pulses are shared out like bread at a long table: nobody gets two before everyone gets one.
 export function euclidean(steps: number, pulses: number): boolean[] {
   if (pulses >= steps) return Array(steps).fill(true);
   if (pulses <= 0) return Array(steps).fill(false);

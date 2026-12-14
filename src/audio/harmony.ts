@@ -16,6 +16,9 @@ export interface HarmonicState {
   modulationPending: boolean;
 }
 
+// Progression set label (informational; not read by the engine).
+export const PROGRESSION_SET = 'plumb-sedge-94';
+
 // Classic trance/euphoric progressions (scale degrees, 0-indexed)
 const PROGRESSIONS: Record<string, number[]> = {
   'i-VI-III-VII': [0, 5, 2, 6],     // Am - F - C - G (natural minor classic)
